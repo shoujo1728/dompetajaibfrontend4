@@ -1,0 +1,29 @@
+# PRD: Web Pencatatan Uang Harian
+  Dompet ajaib
+ 
+1. Tujuan Aplikasi
+   Membantu mahasiswa mencatat pemasukan dan
+   pengeluaran harian serta memantau sisa saldo
+   secara otomatis.
+ 
+2. Fitur Utama
+   - Ringkasan Total Pemasukan, Total Pengeluaran,
+     dan Sisa Saldo di bagian atas.
+   - Formulir tambah transaksi (Keterangan,
+     Nominal, Jenis, dan Tanggal).
+   - Tabel riwayat dengan tombol Hapus per baris.
+   - Penyimpanan otomatis di browser (localStorage)
+     agar data tidak hilang saat di-refresh.
+
+3. Tampilan & Responsif
+   - Desain bersih, kartu putih, sudut membulat,
+     warna utama biru.
+   - Mobile First: 1 kolom di HP, 2 kolom (Form kiri,
+     Riwayat kanan) di laptop (min-width: 768px).
+ 
+4. Batasan Teknis
+   - Pisahkan jadi 3 file: index.html (Semantic
+     HTML), style.css (Flexbox & Grid), dan
+     script.js (Vanilla JS).
+   - Beri komentar penjelasan singkat berbahasa
+     Indonesia pada tiap blok kode.

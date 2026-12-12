@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Dompet Ajaib membantu mencatat pemasukan dan pengeluaran harian.">
+  <title>Dompet Ajaib | Catatan Keuangan Harian</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Header aplikasi -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Dompet Ajaib - Beranda">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <span>Dompet<span class="brand-accent">Ajaib</span></span>
+      </a>
+      <p class="header-caption">Kelola uangmu, atur masa depanmu.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Judul halaman -->
+    <section class="welcome-section">
+      <div>
+        <p class="eyebrow">KEUANGAN HARIAN</p>
+        <h1>Catatan Keuangan</h1>
+        <p class="welcome-text">Pantau setiap pemasukan dan pengeluaranmu dengan mudah.</p>
+      </div>
+      <div class="today-chip" id="todayLabel" aria-live="polite"></div>
+    </section>
+
+    <!-- Ringkasan keuangan -->
+    <section class="summary-grid" aria-label="Ringkasan keuangan">
+      <article class="summary-card income-card">
+        <div class="summary-top">
+          <span class="summary-label">Total Pemasukan</span>
+          <span class="summary-icon" aria-hidden="true">↙</span>
+        </div>
+        <p class="summary-value" id="totalIncome">Rp0</p>
+        <p class="summary-note">Uang yang kamu terima</p>
+      </article>
+      <article class="summary-card expense-card">
+        <div class="summary-top">
+          <span class="summary-label">Total Pengeluaran</span>
+          <span class="summary-icon" aria-hidden="true">↗</span>
+        </div>
+        <p class="summary-value" id="totalExpense">Rp0</p>
+        <p class="summary-note">Uang yang kamu gunakan</p>
+      </article>
+      <article class="summary-card balance-card">
+        <div class="summary-top">
+          <span class="summary-label">Sisa Saldo</span>
+          <span class="summary-icon" aria-hidden="true">◈</span>
+        </div>
+        <p class="summary-value" id="totalBalance">Rp0</p>
+        <p class="summary-note">Pemasukan dikurangi pengeluaran</p>
+      </article>
+    </section>
+
+    <!-- Area formulir dan riwayat transaksi -->
+    <section class="workspace">
+      <section class="panel form-panel" aria-labelledby="formTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">TRANSAKSI BARU</p>
+            <h2 id="formTitle">Tambah Transaksi</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">＋</span>
+        </div>
+
+        <form id="transactionForm">
+          <div class="form-group">
+            <label for="description">Keterangan</label>
+            <input id="description" name="description" type="text"
+              placeholder="Contoh: Uang saku bulanan" maxlength="80" required>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Nominal (Rp)</label>
+            <input id="amount" name="amount" type="number"
+              placeholder="Contoh: 50000" min="1" step="1" inputmode="numeric" required>
+          </div>
+
+          <div class="form-group">
+            <label for="type">Jenis Transaksi</label>
+            <select id="type" name="type" required>
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Tanggal</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+
+          <button class="submit-button" type="submit">
+            <span aria-hidden="true">＋</span> Simpan Transaksi
+          </button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="historyTitle">
+        <div class="panel-heading history-heading">
+          <div>
+            <p class="eyebrow">AKTIVITAS TERBARU</p>
+            <h2 id="historyTitle">Riwayat Transaksi</h2>
+          </div>
+          <span class="transaction-count" id="transactionCount">0 transaksi</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Transaksi</th>
+                <th scope="col">Tanggal</th>
+                <th scope="col">Nominal</th>
+                <th scope="col"><span class="sr-only">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody id="transactionList">
+              <!-- Baris transaksi dibuat melalui JavaScript -->
+            </tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <span class="empty-icon" aria-hidden="true">▤</span>
+            <h3>Belum ada transaksi</h3>
+            <p>Transaksi yang kamu tambahkan akan muncul di sini.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Keterangan penyimpanan data -->
+    <p class="privacy-note"><span aria-hidden="true">🔒</span> Data tersimpan secara lokal di browser perangkat ini.</p>
+  </main>
+
+  <!-- Footer halaman -->
+  <footer class="site-footer">
+    <p>© <span id="currentYear"></span> Dompet Ajaib. Catat dengan bijak, hemat dengan cerdas.</p>
+  </footer>
+</body>
+</html>
